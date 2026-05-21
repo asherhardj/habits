@@ -1,0 +1,6 @@
+{
+  "name": "Fitboy",
+  "description": "A gamified fitness companion app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
