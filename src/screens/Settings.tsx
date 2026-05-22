@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { MoonStar, Volume2, Camera, Image as ImageIcon, Bot, Info, Trash2, ChevronRight } from 'lucide-react';
 
-export function Settings() {
+export function Settings({ isDarkMode, setIsDarkMode }: any) {
   return (
     <div className="flex flex-col gap-8 pb-10">
       
@@ -15,7 +15,7 @@ export function Settings() {
         <h3 className="text-xl font-semibold text-chocolate-light border-b border-border pb-2">Preferences</h3>
         
         <div className="bg-card border border-border rounded-xl p-5 flex flex-col gap-4 shadow-[0_4px_12px_rgba(61,43,31,0.05)]">
-          <SettingToggle icon={<MoonStar className="text-chocolate-light" />} label="Dark / Light theme" />
+          <SettingToggle icon={<MoonStar className="text-chocolate-light" />} label="Dark / Light theme" checked={isDarkMode} onChange={setIsDarkMode} />
           <div className="w-full h-px bg-border/50"></div>
           <SettingToggle icon={<Volume2 className="text-chocolate-light" />} label="Sound Effects" initialChecked />
         </div>
@@ -83,15 +83,20 @@ export function Settings() {
   );
 }
 
-function SettingToggle({ icon, label, initialChecked = false }: any) {
-  const [checked, setChecked] = useState(initialChecked);
+function SettingToggle({ icon, label, initialChecked = false, checked, onChange }: any) {
+  const [internalChecked, setInternalChecked] = useState(initialChecked);
+  const isControlled = checked !== undefined && onChange !== undefined;
+  
+  const resolvedChecked = isControlled ? checked : internalChecked;
+  const resolvedOnChange = isControlled ? onChange : setInternalChecked;
+
   return (
     <div className="flex justify-between items-center">
       <div className="flex items-center gap-3">
         {icon}
         <span className="font-semibold text-chocolate text-base">{label}</span>
       </div>
-      <Switch checked={checked} onChange={setChecked} />
+      <Switch checked={resolvedChecked} onChange={resolvedOnChange} />
     </div>
   );
 }

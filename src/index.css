@@ -1,25 +1,53 @@
 @import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
+:root {
+  --theme-parchment: #fff8f0;
+  --theme-card: #f9edd3;
+  --theme-border: #ede1c8;
+  --theme-chocolate: #3d2b1f;
+  --theme-chocolate-light: #835f52;
+  --theme-accent-red: #ba1a1a;
+  --theme-accent-red-light: #ffdad6;
+  --theme-accent-yellow: #d4a055;
+  --theme-surface-dim: #e4d9c0;
+  --theme-surface-container: #f9edd3;
+  --theme-surface-container-high: #f3e7ce;
+}
+
+.dark {
+  --theme-parchment: #2f2017;
+  --theme-card: #3d2b1f;
+  --theme-border: #523a2a;
+  --theme-chocolate: #fff8f0;
+  --theme-chocolate-light: #dec1af;
+  --theme-accent-red: #ffb4a9;
+  --theme-accent-red-light: #730005;
+  --theme-accent-yellow: #f5c483;
+  --theme-surface-dim: #261a12;
+  --theme-surface-container: #3d2b1f;
+  --theme-surface-container-high: #473224;
+}
+
 @theme {
-  --color-parchment: #fff8f0;
-  --color-card: #f9edd3;
-  --color-border: #ede1c8;
-  --color-chocolate: #3d2b1f;
-  --color-chocolate-light: #835f52;
-  --color-accent-red: #ba1a1a;
-  --color-accent-red-light: #ffdad6;
-  --color-accent-yellow: #d4a055;
-  --color-surface-dim: #e4d9c0;
-  --color-surface-container: #f9edd3;
-  --color-surface-container-high: #f3e7ce;
+  --color-parchment: var(--theme-parchment);
+  --color-card: var(--theme-card);
+  --color-border: var(--theme-border);
+  --color-chocolate: var(--theme-chocolate);
+  --color-chocolate-light: var(--theme-chocolate-light);
+  --color-accent-red: var(--theme-accent-red);
+  --color-accent-red-light: var(--theme-accent-red-light);
+  --color-accent-yellow: var(--theme-accent-yellow);
+  --color-surface-dim: var(--theme-surface-dim);
+  --color-surface-container: var(--theme-surface-container);
+  --color-surface-container-high: var(--theme-surface-container-high);
 
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background-color: var(--color-parchment);
-  color: var(--color-chocolate);
+  background-color: var(--theme-parchment);
+  color: var(--theme-chocolate);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

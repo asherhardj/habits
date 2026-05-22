@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Tab } from './types';
 import { TopBar } from './components/TopBar';
 import { BottomNav } from './components/BottomNav';
@@ -14,6 +14,15 @@ import { Settings } from './screens/Settings';
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<Tab>('arena');
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  }, [isDarkMode]);
 
   return (
     <div className="w-full min-h-screen text-slate-900 selection:bg-chocolate selection:text-white bg-parchment">
@@ -23,7 +32,7 @@ export default function App() {
         {currentTab === 'arena' && <Arena />}
         {currentTab === 'stats' && <Stats />}
         {currentTab === 'shop' && <Shop />}
-        {currentTab === 'settings' && <Settings />}
+        {currentTab === 'settings' && <Settings isDarkMode={isDarkMode} setIsDarkMode={setIsDarkMode} />}
       </main>
       
       <BottomNav currentTab={currentTab} setCurrentTab={setCurrentTab} />
